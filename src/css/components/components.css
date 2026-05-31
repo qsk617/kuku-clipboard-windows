@@ -1,0 +1,105 @@
+.filter-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: none;
+    background-color: var(--card-bg);
+    color: var(--text-secondary);
+}
+
+.filter-tag:hover {
+    background-color: var(--hover-bg);
+}
+
+.filter-tag.selected {
+    background-color: var(--text-primary);
+    color: var(--window-bg);
+}
+
+.favorite-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.favorite-tag-indicator {
+    width: 1px;
+    height: 14px;
+    background-color: var(--separator);
+}
+
+.favorite-tag button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: none;
+    background-color: var(--card-bg);
+    color: var(--text-secondary);
+}
+
+.favorite-tag button:hover {
+    background-color: var(--hover-bg);
+}
+
+.favorite-tag button.selected {
+    background-color: rgba(255, 149, 0, 0.15);
+    color: #ff9500;
+    border: 1px solid rgba(255, 149, 0, 0.5);
+}
+
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    border: none;
+    background-color: var(--button-secondary);
+    transition: all 0.15s ease;
+}
+
+.action-button:hover {
+    opacity: 0.9;
+}
+
+.action-button.danger {
+    background-color: #ff453a;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    opacity: 0.6;
+    transition: opacity 0.15s ease;
+}
+
+.close-button:hover {
+    opacity: 1;
+}
+
+.divider {
+    height: 0.5px;
+    background-color: var(--list-row-divider);
+    margin: 0 28px;
+}

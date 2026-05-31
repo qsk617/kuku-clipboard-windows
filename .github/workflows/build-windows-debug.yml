@@ -1,0 +1,85 @@
+name: Build Windows Debug
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        cache: 'npm'
+        
+    - name: Install Rust toolchain
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        components: rustfmt, clippy
+        
+    - name: Install Tauri CLI
+      run: cargo install tauri-cli --version "^2"
+      
+    - name: Install dependencies
+      run: npm install
+      
+    - name: Build frontend
+      run: npm run build
+      
+    - name: Build Tauri app (Debug)
+      run: cargo tauri build --debug
+      working-directory: src-tauri
+      
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: kuku-clipboard-windows-debug-${{ github.sha }}
+        path: |
+          src-tauri/target/debug/bundle/
+          !src-tauri/target/debug/bundle/**/*.pdb
+        retention-days: 30
+        
+    - name: Create Release (if on main branch)
+      if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+      uses: softprops/action-gh-release@v2
+      with:
+        files: |
+          src-tauri/target/debug/bundle/nsis/*.exe
+          src-tauri/target/debug/bundle/msi/*.msi
+        tag_name: v1.0.0-debug
+        name: "库库剪切板 Windows Debug v1.0.0"
+        body: |
+          ## 🎉 库库剪切板 - Windows Debug 版本
+          
+          ### ✨ 功能特性
+          - ✅ 剪贴板历史记录（文本/图片/文件）
+          - ✅ 快速输入窗口（Alt+1 打开）
+          - ✅ 全局快捷键自定义
+          - ✅ 4种主题（浅色/深色/暖色/跟随系统）
+          - ✅ 中英文双语界面
+          - ✅ 常用语收藏功能
+          
+          ### 📦 安装说明
+          1. 下载 `KukuClipboard_1.0.0_x64-setup.exe`（NSIS 安装包）或 `KukuClipboard_1.0.0_x64_en-US.msi`（MSI 安装包）
+          2. 运行安装程序
+          3. 使用 **Alt+1** 打开历史记录窗口
+          4. 使用 **Alt+\`** 打开设置窗口
+          
+          ### ⚠️ 注意事项
+          - 此为 **Debug 版本**，仅用于测试
+          - 需要 **Windows 11 (Build 22000+)**
+          - 需要 **WebView2 Runtime**（Windows 11 自带）
+          
+          ---
+          构建时间: ${{ github.event.head_commit.timestamp }}
+          提交哈希: ${{ github.sha }}
+        draft: false
+        prerelease: true
